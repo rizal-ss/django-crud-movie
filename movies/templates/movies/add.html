@@ -1,0 +1,102 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Tambah Film{% endblock %}
+
+{% block content %}
+<div class="container mt-3" style="max-width: 900px;">
+  <div class="card shadow border-0 rounded-4">
+    <div class="card-body p-3" style="background-color: #f9fafc;">
+
+      <h1 class="text-center text-dark fw-semibold mb-3">
+        <i class="bi bi-film me-2 text-primary"></i>Tambah Film
+      </h1>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="d-flex gap-3 bg-white p-3 rounded-3 shadow-sm">
+
+          <div class="d-flex flex-column gap-2" style="flex: 1;">
+            <div>
+              <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold text-dark">Judul Film</label>
+              {{ form.title }}
+            </div>
+
+            <div>
+              <label for="{{ form.genre.id_for_label }}" class="form-label fw-semibold text-dark">Genre</label>
+              {{ form.genre }}
+            </div>
+
+            <div>
+              <label for="{{ form.rating.id_for_label }}" class="form-label fw-semibold text-dark">Rating</label>
+              {{ form.rating }}
+            </div>
+
+            <div class="d-flex align-items-center mt-1">
+              <label class="form-check-label fw-semibold text-dark me-2" for="{{ form.watched.id_for_label }}">
+                Sudah Ditonton
+              </label>
+              {{ form.watched }}
+            </div>
+          </div>
+
+          <div class="d-flex flex-column" style="flex: 1;">
+            <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold text-dark">Deskripsi</label>
+            {{ form.description }}
+          </div>
+
+        </div>
+
+        <div class="d-flex justify-content-start mt-4 gap-2">
+          <a href="{% url 'movie_list' %}?page={{ request.GET.page|default:"1" }}"  
+             class="btn rounded-3 px-4 fw-semibold shadow-sm"
+             style="background: linear-gradient(90deg, #666, #444); color: #fff; border: none;">
+             <i class="bi bi-arrow-left-circle"></i> Kembali
+          </a>
+          <button type="submit" 
+                  class="btn rounded-3 px-4 fw-semibold shadow-sm text-white"
+                  style="background: linear-gradient(90deg, #16c172, #099f58); border: none;">
+            Simpan <i class="bi bi-check-circle"></i> 
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  transition: 0.2s ease-in-out;
+}
+
+form input, form select, form textarea {
+  border: 1px solid #000 !important;
+  color: #000;
+  border-radius: 6px !important;
+  padding: 0.4rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  border: 1px solid #000;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+textarea {
+  flex-grow: 1;
+  resize: none;
+  min-height: 150px;
+}
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+{% endblock %}
